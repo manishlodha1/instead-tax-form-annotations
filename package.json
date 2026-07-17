@@ -1,0 +1,16 @@
+{
+  "name": "instead-tax-form-annotations",
+  "version": "1.0.0",
+  "description": "Data structure for annotating U.S. tax forms (Instead technical assessment)",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "resolve": "npx tsx src/resolve.ts",
+    "typecheck": "npx tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^26.1.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

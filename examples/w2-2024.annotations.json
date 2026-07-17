@@ -1,0 +1,557 @@
+{
+  "schemaVersion": "1.0.0",
+  "formId": "irs-w2",
+  "formRevision": "2024",
+  "title": "Form W-2 Wage and Tax Statement (2024)",
+  "description": "W-2 Copy B layout. Coordinates are illustrative (612x792 pt letter page).",
+  "coordinateSystem": {
+    "unit": "pt",
+    "origin": "top-left"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "label": "Copy B - employee federal copy",
+      "size": { "width": 612, "height": 792, "unit": "pt" }
+    }
+  ],
+  "dataContract": {
+    "rootDescription": "A single wage statement nested under a tax return / payroll payload.",
+    "examplePath": "examples/sample-tax-data.json -> wageStatements[0]"
+  },
+  "fields": [
+    {
+      "id": "a_employee_ssn",
+      "label": "Box a - Employee's social security number",
+      "boxCode": "a",
+      "page": 1,
+      "box": { "x": 72, "y": 86, "width": 160, "height": 16 },
+      "data": { "kind": "path", "path": "employee.ssn" },
+      "format": {
+        "type": "ssn",
+        "align": "left",
+        "fontSizePt": 9
+      },
+      "overflow": "clip"
+    },
+    {
+      "id": "b_employer_ein",
+      "label": "Box b - Employer identification number (EIN)",
+      "boxCode": "b",
+      "page": 1,
+      "box": { "x": 72, "y": 118, "width": 160, "height": 16 },
+      "data": { "kind": "path", "path": "employer.ein" },
+      "format": {
+        "type": "ein",
+        "align": "left",
+        "fontSizePt": 9
+      },
+      "overflow": "clip"
+    },
+    {
+      "id": "c_employer_name",
+      "label": "Box c - Employer's name",
+      "boxCode": "c",
+      "page": 1,
+      "box": { "x": 72, "y": 150, "width": 240, "height": 14 },
+      "data": { "kind": "path", "path": "employer.name" },
+      "format": {
+        "type": "text",
+        "align": "left",
+        "fontSizePt": 9,
+        "text": { "uppercase": true, "maxLength": 40, "truncateWith": "clip" }
+      },
+      "overflow": "clip"
+    },
+    {
+      "id": "c_employer_address",
+      "label": "Box c - Employer's address line",
+      "boxCode": "c",
+      "page": 1,
+      "box": { "x": 72, "y": 164, "width": 240, "height": 14 },
+      "data": {
+        "kind": "concat",
+        "separator": ", ",
+        "parts": [
+          { "kind": "path", "path": "employer.address.street" },
+          { "kind": "path", "path": "employer.address.city" },
+          {
+            "kind": "concat",
+            "separator": " ",
+            "parts": [
+              { "kind": "path", "path": "employer.address.state" },
+              { "kind": "path", "path": "employer.address.zip" }
+            ]
+          }
+        ]
+      },
+      "format": {
+        "type": "text",
+        "align": "left",
+        "fontSizePt": 8,
+        "text": { "maxLength": 55, "truncateWith": "ellipsis" }
+      },
+      "overflow": "clip"
+    },
+    {
+      "id": "d_control_number",
+      "label": "Box d - Control number",
+      "boxCode": "d",
+      "page": 1,
+      "box": { "x": 72, "y": 210, "width": 140, "height": 14 },
+      "data": {
+        "kind": "path",
+        "path": "controlNumber",
+        "transforms": [{ "op": "default", "value": "" }]
+      },
+      "format": { "type": "text", "align": "left", "fontSizePt": 9 },
+      "overflow": "clip"
+    },
+    {
+      "id": "e_employee_name",
+      "label": "Box e - Employee's name",
+      "boxCode": "e",
+      "page": 1,
+      "box": { "x": 72, "y": 248, "width": 240, "height": 14 },
+      "data": {
+        "kind": "concat",
+        "separator": " ",
+        "parts": [
+          { "kind": "path", "path": "employee.name.first" },
+          {
+            "kind": "path",
+            "path": "employee.name.middle",
+            "transforms": [{ "op": "default", "value": "" }]
+          },
+          { "kind": "path", "path": "employee.name.last" }
+        ]
+      },
+      "format": {
+        "type": "text",
+        "align": "left",
+        "fontSizePt": 9,
+        "text": { "uppercase": true }
+      },
+      "overflow": "shrink-to-fit"
+    },
+    {
+      "id": "f_employee_address",
+      "label": "Box f - Employee's address and ZIP code",
+      "boxCode": "f",
+      "page": 1,
+      "box": { "x": 72, "y": 278, "width": 240, "height": 36 },
+      "data": {
+        "kind": "concat",
+        "separator": "\n",
+        "parts": [
+          { "kind": "path", "path": "employee.address.street" },
+          {
+            "kind": "concat",
+            "separator": ", ",
+            "parts": [
+              { "kind": "path", "path": "employee.address.city" },
+              {
+                "kind": "concat",
+                "separator": " ",
+                "parts": [
+                  { "kind": "path", "path": "employee.address.state" },
+                  { "kind": "path", "path": "employee.address.zip" }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "format": { "type": "text", "align": "left", "verticalAlign": "top", "fontSizePt": 8 },
+      "overflow": "wrap"
+    },
+    {
+      "id": "box_1_wages",
+      "label": "Box 1 - Wages, tips, other compensation",
+      "boxCode": "1",
+      "page": 1,
+      "box": { "x": 330, "y": 118, "width": 100, "height": 16 },
+      "data": { "kind": "path", "path": "amounts.federal.wages" },
+      "format": {
+        "type": "currency",
+        "align": "right",
+        "fontSizePt": 9,
+        "currency": { "showSymbol": false, "showCents": true, "showCommas": true }
+      },
+      "overflow": "clip"
+    },
+    {
+      "id": "box_2_fed_tax",
+      "label": "Box 2 - Federal income tax withheld",
+      "boxCode": "2",
+      "page": 1,
+      "box": { "x": 450, "y": 118, "width": 100, "height": 16 },
+      "data": { "kind": "path", "path": "amounts.federal.incomeTaxWithheld" },
+      "format": {
+        "type": "currency",
+        "align": "right",
+        "fontSizePt": 9,
+        "currency": { "showSymbol": false, "showCents": true, "showCommas": true }
+      },
+      "overflow": "clip"
+    },
+    {
+      "id": "box_3_ss_wages",
+      "label": "Box 3 - Social security wages",
+      "boxCode": "3",
+      "page": 1,
+      "box": { "x": 330, "y": 148, "width": 100, "height": 16 },
+      "data": { "kind": "path", "path": "amounts.socialSecurity.wages" },
+      "format": {
+        "type": "currency",
+        "align": "right",
+        "fontSizePt": 9,
+        "currency": { "showSymbol": false, "showCents": true, "showCommas": true }
+      },
+      "overflow": "clip"
+    },
+    {
+      "id": "box_4_ss_tax",
+      "label": "Box 4 - Social security tax withheld",
+      "boxCode": "4",
+      "page": 1,
+      "box": { "x": 450, "y": 148, "width": 100, "height": 16 },
+      "data": { "kind": "path", "path": "amounts.socialSecurity.taxWithheld" },
+      "format": {
+        "type": "currency",
+        "align": "right",
+        "fontSizePt": 9,
+        "currency": { "showSymbol": false, "showCents": true, "showCommas": true }
+      },
+      "overflow": "clip"
+    },
+    {
+      "id": "box_5_medicare_wages",
+      "label": "Box 5 - Medicare wages and tips",
+      "boxCode": "5",
+      "page": 1,
+      "box": { "x": 330, "y": 178, "width": 100, "height": 16 },
+      "data": { "kind": "path", "path": "amounts.medicare.wages" },
+      "format": {
+        "type": "currency",
+        "align": "right",
+        "fontSizePt": 9,
+        "currency": { "showSymbol": false, "showCents": true, "showCommas": true }
+      },
+      "overflow": "clip"
+    },
+    {
+      "id": "box_6_medicare_tax",
+      "label": "Box 6 - Medicare tax withheld",
+      "boxCode": "6",
+      "page": 1,
+      "box": { "x": 450, "y": 178, "width": 100, "height": 16 },
+      "data": { "kind": "path", "path": "amounts.medicare.taxWithheld" },
+      "format": {
+        "type": "currency",
+        "align": "right",
+        "fontSizePt": 9,
+        "currency": { "showSymbol": false, "showCents": true, "showCommas": true }
+      },
+      "overflow": "clip"
+    },
+    {
+      "id": "box_7_ss_tips",
+      "label": "Box 7 - Social security tips",
+      "boxCode": "7",
+      "page": 1,
+      "box": { "x": 330, "y": 208, "width": 100, "height": 16 },
+      "data": {
+        "kind": "path",
+        "path": "amounts.socialSecurity.tips",
+        "transforms": [{ "op": "default", "value": 0 }]
+      },
+      "format": {
+        "type": "currency",
+        "align": "right",
+        "fontSizePt": 9,
+        "currency": { "showSymbol": false, "showCents": true, "showCommas": true, "emptyAs": "" }
+      },
+      "overflow": "clip"
+    },
+    {
+      "id": "box_8_allocated_tips",
+      "label": "Box 8 - Allocated tips",
+      "boxCode": "8",
+      "page": 1,
+      "box": { "x": 450, "y": 208, "width": 100, "height": 16 },
+      "data": {
+        "kind": "conditional",
+        "when": { "op": "truthy", "path": "amounts.allocatedTips" },
+        "then": { "kind": "path", "path": "amounts.allocatedTips" },
+        "else": { "kind": "literal", "value": null }
+      },
+      "format": {
+        "type": "currency",
+        "align": "right",
+        "fontSizePt": 9,
+        "currency": { "showSymbol": false, "showCents": true, "showCommas": true, "emptyAs": "" }
+      },
+      "overflow": "clip"
+    },
+    {
+      "id": "box_10_dependent_care",
+      "label": "Box 10 - Dependent care benefits",
+      "boxCode": "10",
+      "page": 1,
+      "box": { "x": 450, "y": 238, "width": 100, "height": 16 },
+      "data": {
+        "kind": "path",
+        "path": "amounts.dependentCareBenefits",
+        "transforms": [{ "op": "default", "value": null }]
+      },
+      "format": {
+        "type": "currency",
+        "align": "right",
+        "fontSizePt": 9,
+        "currency": { "showSymbol": false, "showCents": true, "showCommas": true, "emptyAs": "" }
+      },
+      "overflow": "clip"
+    },
+    {
+      "id": "box_13_statutory",
+      "label": "Box 13 - Statutory employee",
+      "boxCode": "13",
+      "page": 1,
+      "box": { "x": 330, "y": 268, "width": 14, "height": 14 },
+      "data": { "kind": "path", "path": "flags.statutoryEmployee" },
+      "format": {
+        "type": "checkbox",
+        "align": "center",
+        "checkbox": { "trueValues": [true, "Y", "yes", 1], "mark": "X" }
+      },
+      "overflow": "clip"
+    },
+    {
+      "id": "box_13_retirement",
+      "label": "Box 13 - Retirement plan",
+      "boxCode": "13",
+      "page": 1,
+      "box": { "x": 380, "y": 268, "width": 14, "height": 14 },
+      "data": { "kind": "path", "path": "flags.retirementPlan" },
+      "format": {
+        "type": "checkbox",
+        "align": "center",
+        "checkbox": { "trueValues": [true, "Y", "yes", 1], "mark": "X" }
+      },
+      "overflow": "clip"
+    },
+    {
+      "id": "box_13_third_party_sick",
+      "label": "Box 13 - Third-party sick pay",
+      "boxCode": "13",
+      "page": 1,
+      "box": { "x": 440, "y": 268, "width": 14, "height": 14 },
+      "data": { "kind": "path", "path": "flags.thirdPartySickPay" },
+      "format": {
+        "type": "checkbox",
+        "align": "center",
+        "checkbox": { "trueValues": [true, "Y", "yes", 1], "mark": "X" }
+      },
+      "overflow": "clip"
+    },
+    {
+      "id": "box_15_employer_state_id",
+      "label": "Box 15 - Employer state ID number (first state row base; see repeats)",
+      "boxCode": "15",
+      "page": 1,
+      "box": { "x": 120, "y": 520, "width": 100, "height": 14 },
+      "data": {
+        "kind": "path",
+        "path": "stateWithholding[0].employerStateId",
+        "transforms": [{ "op": "default", "value": "" }]
+      },
+      "format": { "type": "text", "align": "left", "fontSizePt": 8 },
+      "overflow": "clip"
+    }
+  ],
+  "repeats": [
+    {
+      "id": "box_12_codes",
+      "label": "Box 12 - Codes and amounts (up to 4 slots: a–d)",
+      "page": 1,
+      "itemsPath": "box12",
+      "stride": { "x": 0, "y": 22 },
+      "maxItems": 4,
+      "overflowStrategy": "clip",
+      "fields": [
+        {
+          "id": "box_12_code",
+          "label": "Box 12 code",
+          "boxCode": "12",
+          "page": 1,
+          "box": { "x": 330, "y": 300, "width": 28, "height": 14 },
+          "data": { "kind": "path", "path": "$item.code" },
+          "format": { "type": "text", "align": "center", "fontSizePt": 9 },
+          "overflow": "clip"
+        },
+        {
+          "id": "box_12_amount",
+          "label": "Box 12 amount",
+          "boxCode": "12",
+          "page": 1,
+          "box": { "x": 365, "y": 300, "width": 90, "height": 14 },
+          "data": { "kind": "path", "path": "$item.amount" },
+          "format": {
+            "type": "currency",
+            "align": "right",
+            "fontSizePt": 9,
+            "currency": { "showSymbol": false, "showCents": true, "showCommas": true }
+          },
+          "overflow": "clip"
+        }
+      ]
+    },
+    {
+      "id": "box_14_other",
+      "label": "Box 14 - Other",
+      "page": 1,
+      "itemsPath": "box14",
+      "stride": { "x": 0, "y": 16 },
+      "maxItems": 3,
+      "overflowStrategy": "clip",
+      "fields": [
+        {
+          "id": "box_14_line",
+          "label": "Box 14 line",
+          "boxCode": "14",
+          "page": 1,
+          "box": { "x": 470, "y": 300, "width": 110, "height": 14 },
+          "data": {
+            "kind": "concat",
+            "separator": " ",
+            "parts": [
+              { "kind": "path", "path": "$item.description" },
+              { "kind": "path", "path": "$item.amount" }
+            ]
+          },
+          "format": {
+            "type": "text",
+            "align": "left",
+            "fontSizePt": 7,
+            "text": { "maxLength": 28, "truncateWith": "ellipsis" }
+          },
+          "overflow": "clip"
+        }
+      ]
+    },
+    {
+      "id": "state_withholding_rows",
+      "label": "Boxes 15–20 - State and local tax rows",
+      "page": 1,
+      "itemsPath": "stateWithholding",
+      "stride": { "x": 0, "y": 28 },
+      "maxItems": 2,
+      "overflowStrategy": "error",
+      "fields": [
+        {
+          "id": "box_15_state",
+          "label": "Box 15 - State",
+          "boxCode": "15",
+          "page": 1,
+          "box": { "x": 72, "y": 520, "width": 36, "height": 14 },
+          "data": { "kind": "path", "path": "$item.stateCode" },
+          "format": { "type": "text", "align": "center", "fontSizePt": 9, "text": { "uppercase": true } },
+          "overflow": "clip"
+        },
+        {
+          "id": "box_15_state_id",
+          "label": "Box 15 - Employer state ID",
+          "boxCode": "15",
+          "page": 1,
+          "box": { "x": 120, "y": 520, "width": 100, "height": 14 },
+          "data": { "kind": "path", "path": "$item.employerStateId" },
+          "format": { "type": "text", "align": "left", "fontSizePt": 8 },
+          "overflow": "clip"
+        },
+        {
+          "id": "box_16_state_wages",
+          "label": "Box 16 - State wages",
+          "boxCode": "16",
+          "page": 1,
+          "box": { "x": 230, "y": 520, "width": 80, "height": 14 },
+          "data": { "kind": "path", "path": "$item.wages" },
+          "format": {
+            "type": "currency",
+            "align": "right",
+            "fontSizePt": 8,
+            "currency": { "showSymbol": false, "showCents": true, "showCommas": true }
+          },
+          "overflow": "clip"
+        },
+        {
+          "id": "box_17_state_tax",
+          "label": "Box 17 - State income tax",
+          "boxCode": "17",
+          "page": 1,
+          "box": { "x": 320, "y": 520, "width": 80, "height": 14 },
+          "data": { "kind": "path", "path": "$item.incomeTaxWithheld" },
+          "format": {
+            "type": "currency",
+            "align": "right",
+            "fontSizePt": 8,
+            "currency": { "showSymbol": false, "showCents": true, "showCommas": true }
+          },
+          "overflow": "clip"
+        },
+        {
+          "id": "box_18_local_wages",
+          "label": "Box 18 - Local wages",
+          "boxCode": "18",
+          "page": 1,
+          "box": { "x": 410, "y": 520, "width": 70, "height": 14 },
+          "data": {
+            "kind": "path",
+            "path": "$item.local.wages",
+            "transforms": [{ "op": "default", "value": null }]
+          },
+          "format": {
+            "type": "currency",
+            "align": "right",
+            "fontSizePt": 8,
+            "currency": { "showSymbol": false, "showCents": true, "showCommas": true, "emptyAs": "" }
+          },
+          "overflow": "clip"
+        },
+        {
+          "id": "box_19_local_tax",
+          "label": "Box 19 - Local income tax",
+          "boxCode": "19",
+          "page": 1,
+          "box": { "x": 490, "y": 520, "width": 60, "height": 14 },
+          "data": {
+            "kind": "path",
+            "path": "$item.local.incomeTaxWithheld",
+            "transforms": [{ "op": "default", "value": null }]
+          },
+          "format": {
+            "type": "currency",
+            "align": "right",
+            "fontSizePt": 8,
+            "currency": { "showSymbol": false, "showCents": true, "showCommas": true, "emptyAs": "" }
+          },
+          "overflow": "clip"
+        },
+        {
+          "id": "box_20_locality",
+          "label": "Box 20 - Locality name",
+          "boxCode": "20",
+          "page": 1,
+          "box": { "x": 72, "y": 534, "width": 100, "height": 12 },
+          "data": {
+            "kind": "path",
+            "path": "$item.local.localityName",
+            "transforms": [{ "op": "default", "value": "" }]
+          },
+          "format": { "type": "text", "align": "left", "fontSizePt": 7 },
+          "overflow": "clip"
+        }
+      ]
+    }
+  ]
+}

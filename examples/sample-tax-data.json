@@ -1,0 +1,108 @@
+{
+  "taxYear": 2024,
+  "returnId": "ret_demo_001",
+  "filers": {
+    "primary": {
+      "name": {
+        "first": "Avery",
+        "middle": "J",
+        "last": "Nguyen"
+      },
+      "ssn": "123456789",
+      "address": {
+        "street": "1842 Market Street Apt 4B",
+        "city": "San Francisco",
+        "state": "CA",
+        "zip": "94102"
+      }
+    },
+    "spouse": null
+  },
+  "wageStatements": [
+    {
+      "form": "W-2",
+      "taxYear": 2024,
+      "controlNumber": "CTRL-88421",
+      "employer": {
+        "name": "Instead Labs Inc",
+        "ein": "941234567",
+        "address": {
+          "street": "500 Howard St",
+          "city": "San Francisco",
+          "state": "CA",
+          "zip": "94105"
+        }
+      },
+      "employee": {
+        "name": {
+          "first": "Avery",
+          "middle": "J",
+          "last": "Nguyen"
+        },
+        "ssn": "123456789",
+        "address": {
+          "street": "1842 Market Street Apt 4B",
+          "city": "San Francisco",
+          "state": "CA",
+          "zip": "94102"
+        }
+      },
+      "amounts": {
+        "federal": {
+          "wages": 98500.0,
+          "incomeTaxWithheld": 14230.55
+        },
+        "socialSecurity": {
+          "wages": 98500.0,
+          "taxWithheld": 6107.0,
+          "tips": 0
+        },
+        "medicare": {
+          "wages": 98500.0,
+          "taxWithheld": 1428.25
+        },
+        "allocatedTips": null,
+        "dependentCareBenefits": 2500.0
+      },
+      "flags": {
+        "statutoryEmployee": false,
+        "retirementPlan": true,
+        "thirdPartySickPay": false
+      },
+      "box12": [
+        { "code": "D", "amount": 6500.0, "description": "Elective deferrals to 401(k)" },
+        { "code": "DD", "amount": 8120.4, "description": "Cost of employer-sponsored health coverage" },
+        { "code": "W", "amount": 1500.0, "description": "Employer HSA contributions" }
+      ],
+      "box14": [
+        { "description": "SDI", "amount": 1123.45 },
+        { "description": "CA VPDI", "amount": 98.5 }
+      ],
+      "stateWithholding": [
+        {
+          "stateCode": "CA",
+          "employerStateId": "123-4567-8",
+          "wages": 98500.0,
+          "incomeTaxWithheld": 5200.1,
+          "local": {
+            "wages": null,
+            "incomeTaxWithheld": null,
+            "localityName": null
+          }
+        },
+        {
+          "stateCode": "NY",
+          "employerStateId": "NY-998877",
+          "wages": 12000.0,
+          "incomeTaxWithheld": 640.0,
+          "local": {
+            "wages": 12000.0,
+            "incomeTaxWithheld": 300.25,
+            "localityName": "NYC"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "Nested sample: filers, wageStatements[], amounts, box12, stateWithholding"
+}
